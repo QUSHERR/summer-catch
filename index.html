@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Шаблон для ребят</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Летний улов 🍉</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #87CEEB, #FFE082);
+    overflow: hidden;
+    font-family: sans-serif;
+    text-align: center;
+  }
+  #score {
+    font-size: 28px;
+    padding: 10px;
+    color: #fff;
+    text-shadow: 1px 1px 3px #333;
+  }
+  .falling {
+    position: absolute;
+    font-size: 40px;
+    user-select: none;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div id="score">Счёт: 0</div>
+
+<script>
+  let score = 0;
+  const scoreEl = document.getElementById('score');
+  const items = ['🍦', '🍉', '🍒', '🍍'];
+
+  function spawnItem() {
+    const item = document.createElement('div');
+    item.className = 'falling';
+    item.textContent = items[Math.floor(Math.random() * items.length)];
+    item.style.left = Math.random() * (window.innerWidth - 40) + 'px';
+    item.style.top = '-50px';
+    document.body.appendChild(item);
+
+    let pos = -50;
+    const fallSpeed = 3;
+
+    const interval = setInterval(() => {
+      pos += fallSpeed;
+      item.style.top = pos + 'px';
+
+      if (pos > window.innerHeight) {
+        clearInterval(interval);
+        item.remove();
+      }
+    }, 20);
+
+    item.addEventListener('click', () => {
+      score++;
+      scoreEl.textContent = 'Счёт: ' + score;
+      clearInterval(interval);
+      item.remove();
+    });
+  }
+
+  setInterval(spawnItem, 1000);
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
